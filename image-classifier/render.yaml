@@ -1,0 +1,25 @@
+# Render Blueprint for the HireNow image classifier (NSFW.js). Separate from
+# the repo-root render.yaml so creating it never touches the API service.
+#
+# Setup: Render dashboard -> New -> Blueprint -> pick this GitHub repo, and set
+# "Blueprint Path" to image-classifier/render.yaml.
+# Render generates CLASSIFIER_TOKEN; copy it into the Supabase function
+# secret AUTO_FLAG_IMAGE_CLASSIFIER_TOKEN (see README.md).
+services:
+  - type: web
+    name: hirenow-image-classifier
+    runtime: node
+    plan: free # sleeps after 15 idle minutes; the API's 5-minute sweep pings it awake
+    region: singapore # closest Render region to Cambodia
+    rootDir: image-classifier
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NSFW_MODEL
+        value: MobileNetV2
+      - key: CLASSIFIER_TOKEN
+        generateValue: true

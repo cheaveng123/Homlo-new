@@ -1,0 +1,22 @@
+{
+  "name": "hirenow-image-classifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, self-hosted NSFW photo classifier (NSFW.js) for HireNow's automatic listing flags.",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/server.test.mjs"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "buffer": "6.0.3",
+    "nsfwjs": "4.4.0",
+    "sharp": "0.35.6"
+  }
+}
